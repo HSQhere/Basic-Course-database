@@ -1,0 +1,238 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import {
+  subjects,
+  getNotes,
+  notePath,
+  IMPORTANCE_LABEL,
+  STATUS_LABEL,
+  type Subject,
+} from '../../lib/review';
+import { withBase } from '../../lib/url';
+import '../../styles/review.css';
+
+export const getStaticPaths = (async () => {
+  return subjects.map((subject) => ({
+    params: { subject: subject.slug },
+    props: { subject },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  subject: Subject;
+}
+
+const { subject } = Astro.props;
+const notes = await getNotes(subject.slug);
+const minutes = notes.reduce((sum, n) => sum + (n.data.minutes ?? 0), 0);
+---
+
+<Base title={subject.title} description={subject.tagline}>
+  <div class="rv-page u-page">
+    <nav class="rv-crumbs" aria-label="面包屑">
+      <a href={withBase('/')}>首页</a>
+      <span aria-hidden="true">/</span>
+      <span>{subject.short}</span>
+    </nav>
+
+    <header class="hub__head">
+      <div>
+        <p class="rv-eyebrow">Basic Course · {subject.priority} 优先</p>
+        <h1 class="rv-title">{subject.title}</h1>
+        <p class="rv-lead">{subject.tagline}</p>
+      </div>
+      <div class="hub__meta">
+        <span class:list={['rv-badge', `rv-badge--${subject.status}`]}>{STATUS_LABEL[subject.status]}</span>
+        <span class="hub__meta-item">{notes.length} 章</span>
+        {minutes > 0 && <span class="hub__meta-item">约 {minutes} 分钟</span>}
+      </div>
+    </header>
+
+    <section class="hub__why" aria-labelledby="hub-why">
+      <p class="hub__why-label" id="hub-why">为什么要学</p>
+      <p>{subject.why}</p>
+    </section>
+
+    {subject.route.length > 0 && (
+      <section class="rv-section" aria-labelledby="hub-route">
+        <div class="rv-section__head">
+          <h2 class="rv-section__title" id="hub-route">复习路线</h2>
+          <span class="rv-section__note">建议顺序，不是死规定</span>
+        </div>
+        <ol class="route">
+          {subject.route.map((step, i) => (
+            <li class="route__item">
+              <span class="route__num">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <b class="route__title">{step.title}</b>
+                <p class="route__detail">{step.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <section class="rv-section" aria-labelledby="hub-chapters">
+      <div class="rv-section__head">
+        <h2 class="rv-section__title" id="hub-chapters">章节</h2>
+        <span class="rv-section__note">{notes.length > 0 ? '按顺序读' : '内容还在整理'}</span>
+      </div>
+
+      {notes.length > 0 ? (
+        <div class="rv-grid">
+          {notes.map((note) => (
+            <a class="rv-card chapter" href={notePath(note)}>
+              <div class="chapter__top">
+                <span class="chapter__no">{note.data.chapter ?? `第 ${note.data.order} 章`}</span>
+                <span class:list={['chapter__imp', `chapter__imp--${note.data.importance}`]}>
+                  {IMPORTANCE_LABEL[note.data.importance]}
+                </span>
+              </div>
+              <h3 class="rv-card__title">{note.data.title}</h3>
+              <p class="rv-card__desc">{note.data.summary}</p>
+              <div class="rv-card__foot">
+                {note.data.minutes && <span>约 {note.data.minutes} 分钟</span>}
+                {note.data.tags.length > 0 && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{note.data.tags.slice(0, 3).join(' / ')}</span>
+                  </>
+                )}
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="hub__empty">
+          <p>这门课的内容还在整理。先把已上线的两门跑通，再用同一套结构批量做。</p>
+          <p class="hub__empty-hint">当前可先看 <a href={withBase('/complex/')}>复变函数</a> 或 <a href={withBase('/ode/')}>微分方程</a>。</p>
+        </div>
+      )}
+    </section>
+
+    {subject.scope && (
+      <aside class="hub__scope">
+        <b>首批范围</b>
+        <span>{subject.scope}</span>
+      </aside>
+    )}
+
+    {subject.sources.length > 0 && (
+      <section class="rv-section" aria-labelledby="hub-sources">
+        <div class="rv-section__head">
+          <h2 class="rv-section__title" id="hub-sources">资料</h2>
+          <span class="rv-section__note">只做结构整理，不搬运原文件</span>
+        </div>
+        <ul class="sources">
+          {subject.sources.map((s) => <li>{s}</li>)}
+        </ul>
+      </section>
+    )}
+
+    <p class="hub__back"><a href={withBase('/')}>← 全部学科</a></p>
+  </div>
+</Base>
+
+<style>
+  .hub__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-5);
+  }
+  .hub__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--ink-faint);
+  }
+  .hub__meta-item { position: relative; }
+  .hub__meta-item + .hub__meta-item::before { content: "·"; margin-right: var(--s-3); }
+
+  .hub__why {
+    margin-top: var(--s-6);
+    padding: var(--s-5);
+    border-radius: var(--r-lg);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+  }
+  .hub__why-label {
+    margin-bottom: var(--s-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: .1em;
+    color: var(--mint-deep);
+  }
+  .hub__why p:last-child { color: var(--ink-soft); line-height: 1.85; }
+
+  .route { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+  .route__item {
+    display: flex;
+    gap: var(--s-4);
+    padding: var(--s-5);
+    border-radius: var(--r-md);
+    background: var(--glass);
+    border: 1px solid var(--line);
+  }
+  .route__num { flex: none; font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--mint-deep); padding-top: 2px; }
+  .route__title { font-size: var(--fs-md); }
+  .route__detail { margin-top: var(--s-1); color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.75; }
+
+  .chapter__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+  .chapter__no { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .08em; color: var(--mint-deep); }
+  .chapter__imp { padding: 1px var(--s-2); border-radius: var(--r-pill); font-size: var(--fs-xs); }
+  .chapter__imp--core { background: var(--mint-soft); color: var(--mint-deep); }
+  .chapter__imp--common { background: var(--sky); color: var(--ink); }
+  .chapter__imp--aware { background: var(--paper-3); color: var(--ink-soft); }
+
+  .hub__empty {
+    padding: var(--s-6);
+    border-radius: var(--r-lg);
+    border: 1px dashed var(--line);
+    background: var(--paper-2);
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  .hub__empty-hint { margin-top: var(--s-2); font-size: var(--fs-sm); }
+  .hub__empty a { color: var(--mint-deep); text-decoration: underline; text-underline-offset: 3px; }
+
+  .hub__scope {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-2) var(--s-3);
+    margin-top: var(--s-6);
+    padding: var(--s-4) var(--s-5);
+    border-radius: var(--r-md);
+    background: var(--paper-2);
+    border: 1px dashed var(--line);
+    font-size: var(--fs-sm);
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .hub__scope b {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: .08em;
+    color: var(--mint-deep);
+  }
+
+  .sources { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+  .sources li { padding: var(--s-2) var(--s-3); border-radius: var(--r-pill); background: var(--paper-3); font-size: var(--fs-xs); color: var(--ink-soft); }
+
+  .hub__back { margin-top: var(--s-8); font-size: var(--fs-sm); }
+  .hub__back a { color: var(--ink-soft); }
+  .hub__back a:hover { color: var(--mint-deep); }
+
+  @media (max-width: 620px) {
+    .hub__why { padding: var(--s-4); }
+    .route__item { padding: var(--s-4); }
+  }
+</style>

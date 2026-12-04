@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import NoteLayout from '../../../layouts/NoteLayout.astro';
+import { subjects, getNotes, type Note, type Subject } from '../../../lib/review';
+
+export const getStaticPaths = (async () => {
+  const paths: {
+    params: { subject: string; chapter: string };
+    props: { note: Note; subject: Subject; prev?: Note; next?: Note };
+  }[] = [];
+
+  for (const subject of subjects) {
+    const notes = await getNotes(subject.slug);
+    notes.forEach((note, i) => {
+      paths.push({
+        params: { subject: subject.slug, chapter: note.data.slug },
+        props: { note, subject, prev: notes[i - 1], next: notes[i + 1] },
+      });
+    });
+  }
+
+  return paths;
+}) satisfies GetStaticPaths;
+
+interface Props {
+  note: Note;
+  subject: Subject;
+  prev?: Note;
+  next?: Note;
+}
+
+const { note, subject, prev, next } = Astro.props;
+const { Content, headings } = await render(note);
+---
+
+<NoteLayout note={note} subject={subject} headings={headings} prev={prev} next={next}>
+  <Content />
+</NoteLayout>

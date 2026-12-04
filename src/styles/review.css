@@ -1,0 +1,244 @@
+/* ============================================================
+   review.css — styles used only by /review/ pages.
+   Loaded by NoteLayout and the two hub pages; posts never see it.
+   ============================================================ */
+
+/* ---- callouts ---------------------------------------------------- */
+.prose .callout {
+  margin-block: 1.7em;
+  padding: 1em 1.2em;
+  border-left: 4px solid var(--mint);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: var(--paper-2);
+}
+.prose .callout > * + * { margin-top: .65em; }
+.prose .callout p:first-child { margin-top: 0; }
+
+.prose .callout__title {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--mint-deep);
+}
+.prose .callout__title::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.prose .callout--theorem { border-left-color: var(--mint); background: linear-gradient(180deg, #f4fbf7, var(--paper-2)); }
+.prose .callout--definition { border-left-color: var(--mint-deep); background: linear-gradient(180deg, #f2f8f5, var(--paper-2)); }
+.prose .callout--formula { border-left-color: #8cb8e0; background: linear-gradient(180deg, #f4f9ff, var(--paper-2)); }
+.prose .callout--example { border-left-color: var(--peach); background: linear-gradient(180deg, #fff8f3, var(--paper-2)); }
+.prose .callout--pitfall { border-left-color: #d98a72; background: linear-gradient(180deg, #fff6f2, var(--paper-2)); }
+.prose .callout--tip { border-left-color: var(--sun); background: linear-gradient(180deg, #fffbf0, var(--paper-2)); }
+.prose .callout--syllabus,
+.prose .callout--important { border-left-color: var(--lilac); background: linear-gradient(180deg, #faf8ff, var(--paper-2)); }
+
+.prose .callout--formula .callout__title { color: #3a6ea5; }
+.prose .callout--example .callout__title { color: #a65b3d; }
+.prose .callout--pitfall .callout__title { color: #a94f38; }
+.prose .callout--tip .callout__title { color: #8a6a1f; }
+.prose .callout--syllabus .callout__title,
+.prose .callout--important .callout__title { color: #5b4b9a; }
+
+/* ---- collapsible answers ---------------------------------------- */
+.prose details {
+  margin-block: 1.4em;
+  padding: .15em 1.1em .9em;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+}
+.prose details > summary {
+  cursor: pointer;
+  padding-block: .75em;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--mint-deep);
+  list-style: none;
+}
+.prose details > summary::-webkit-details-marker { display: none; }
+.prose details > summary::before {
+  content: "▸";
+  display: inline-block;
+  margin-right: .5em;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.prose details[open] > summary::before { transform: rotate(90deg); }
+.prose details[open] > summary {
+  border-bottom: 1px dashed var(--line);
+  margin-bottom: .8em;
+}
+
+/* ---- self-check -------------------------------------------------- */
+.prose input[type="checkbox"] {
+  width: 1em;
+  height: 1em;
+  margin-right: .55em;
+  vertical-align: -.12em;
+  accent-color: var(--mint-deep);
+}
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.2em; }
+
+/* ---- mermaid ----------------------------------------------------- */
+.prose .mermaid {
+  display: flex;
+  justify-content: center;
+  margin-block: 1.8em;
+  padding: 1em .4em;
+  border-radius: var(--r-md);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.prose .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+.prose .mermaid[data-processed] { background: var(--paper-2); }
+
+/* Tables in notes carry long Chinese explanations, so let cells wrap and
+   let the WHOLE table scroll instead of forcing one long line per cell. */
+.note .prose table {
+  display: block;
+  white-space: normal;
+  min-width: min(100%, 560px);
+}
+.note .prose th,
+.note .prose td { white-space: normal; }
+
+/* ---- shared hub shell -------------------------------------------- */
+.rv-page { padding-block: var(--s-8) var(--s-9); }
+.rv-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-4);
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+}
+.rv-crumbs a:hover { color: var(--mint-deep); }
+
+.rv-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--mint-deep);
+}
+.rv-title {
+  margin-top: var(--s-2);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.rv-lead {
+  max-width: 62ch;
+  margin-top: var(--s-3);
+  color: var(--ink-soft);
+  font-size: var(--fs-md);
+  line-height: 1.85;
+}
+
+.rv-section { margin-top: var(--s-8); }
+.rv-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-bottom: var(--s-4);
+}
+.rv-section__title {
+  font-size: var(--fs-xl);
+}
+.rv-section__note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-faint);
+}
+
+.rv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--s-4);
+}
+
+.rv-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--glass);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+a.rv-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+
+.rv-card--planned { opacity: .72; }
+.rv-card__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.rv-card__title { font-size: var(--fs-lg); line-height: 1.35; }
+.rv-card__desc { color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.75; }
+.rv-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-faint);
+}
+
+.rv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--s-3);
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: .06em;
+}
+.rv-badge--p0 { background: var(--mint-soft); color: var(--mint-deep); }
+.rv-badge--p1 { background: var(--peach-soft); color: #8a4b32; }
+.rv-badge--p2 { background: var(--paper-3); color: var(--ink-soft); }
+.rv-badge--ready { background: var(--mint-soft); color: var(--mint-deep); }
+.rv-badge--planned { background: var(--paper-3); color: var(--ink-faint); }
+
+/* accent strip on subject cards */
+.rv-card--mint { border-top: 4px solid var(--mint); }
+.rv-card--peach { border-top: 4px solid var(--peach); }
+.rv-card--lilac { border-top: 4px solid var(--lilac); }
+.rv-card--sun { border-top: 4px solid var(--sun); }
+.rv-card--sky { border-top: 4px solid var(--sky); }
+
+/* ---- print: formula sheets should survive Ctrl+P ----------------- */
+@media print {
+  .header, .footer, .dock, .note__aside, .note__nav, .note__back,
+  .note__source, .u-skip { display: none !important; }
+  .note__grid, .note__grid--plain {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    padding: 0 !important;
+  }
+  .note__head { padding-block: 0 1rem; }
+  .prose { font-size: 10.5pt; line-height: 1.65; }
+  .prose .callout, .prose details, .prose .mermaid { break-inside: avoid; }
+}
+
+@media (max-width: 620px) {
+  .rv-page { padding-block: var(--s-6) var(--s-8); }
+  .rv-section { margin-top: var(--s-7); }
+}

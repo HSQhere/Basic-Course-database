@@ -1,0 +1,369 @@
+---
+import Base from './Base.astro';
+import Toc, { type Heading } from '../components/Toc.astro';
+import { IMPORTANCE_LABEL, notePath, subjectPath, type Note, type Subject } from '../lib/review';
+import { ymdCN } from '../lib/datetime';
+import { withBase } from '../lib/url';
+import '../styles/prose.css';
+import '../styles/review.css';
+import 'katex/dist/katex.min.css';
+
+interface Props {
+  note: Note;
+  subject: Subject;
+  headings: Heading[];
+  prev?: Note;
+  next?: Note;
+}
+
+const { note, subject, headings, prev, next } = Astro.props;
+const { title, summary, importance, minutes, updated, chapter, source, tags } = note.data;
+
+const present = headings.filter((h) => h.depth >= 2 && h.depth <= 6);
+const shallowest = present.length > 0 ? Math.min(...present.map((h) => h.depth)) : 2;
+const tocItems = present.filter((h) => h.depth <= shallowest + 1);
+const hasToc = tocItems.length > 1;
+---
+
+<Base title={`${title} · ${subject.short}`} description={summary}>
+  <article class="note">
+    <header class="note__head">
+      <div class="note__head-inner u-page">
+        <nav class="note__crumbs" aria-label="面包屑">
+          <a href={withBase('/')}>首页</a>
+          <span aria-hidden="true">/</span>
+          <a href={subjectPath(subject.slug)}>{subject.short}</a>
+        </nav>
+
+        {chapter && <p class="note__chapter">{chapter}</p>}
+        <h1 class="note__title">{title}</h1>
+        <p class="note__summary">{summary}</p>
+
+        <div class="note__meta">
+          <span class:list={['note__chip', `note__chip--${importance}`]}>{IMPORTANCE_LABEL[importance]}</span>
+          {minutes && <span class="note__dot">约 {minutes} 分钟</span>}
+          {updated && <span class="note__dot">更新于 {ymdCN(updated)}</span>}
+          {tags.length > 0 && (
+            <span class="note__tags">
+              {tags.map((t) => <span class="note__tag">{t}</span>)}
+            </span>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <div class:list={['note__grid', 'u-page', !hasToc && 'note__grid--plain']}>
+      {hasToc && (
+        <aside class="note__aside">
+          <details class="tocwrap" data-tocwrap open>
+            <summary class="tocwrap__sum">
+              <span class="tocwrap__label">本章目录</span>
+              <span class="tocwrap__chev" aria-hidden="true"></span>
+            </summary>
+            <Toc headings={headings} />
+          </details>
+        </aside>
+      )}
+
+      <div class="note__main">
+        <div class="prose">
+          <slot />
+        </div>
+
+        {source && (
+          <footer class="note__source">
+            <span class="note__source-label">资料来源</span>
+            <span>{source}</span>
+          </footer>
+        )}
+
+        <nav class="note__nav" aria-label="章节导航">
+          {prev ? (
+            <a class="note__nav-item note__nav-item--prev" href={notePath(prev)}>
+              <span class="note__nav-label">← 上一章</span>
+              <span class="note__nav-title">{prev.data.title}</span>
+            </a>
+          ) : <span />}
+          {next ? (
+            <a class="note__nav-item note__nav-item--next" href={notePath(next)}>
+              <span class="note__nav-label">下一章 →</span>
+              <span class="note__nav-title">{next.data.title}</span>
+            </a>
+          ) : <span />}
+        </nav>
+
+        <p class="note__back">
+          <a href={subjectPath(subject.slug)}>← 回到 {subject.short} 复习路线</a>
+        </p>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<script>
+  import { register, addCleanup } from '../effects/page';
+
+  /* Mermaid is ~heavy; it is only imported on pages that actually contain a
+     diagram, and it re-renders after every client-side navigation. */
+  register('note:mermaid', () => {
+    const blocks = [...document.querySelectorAll<HTMLElement>('.prose pre[data-language="mermaid"]')];
+    if (blocks.length === 0) return;
+
+    let cancelled = false;
+    addCleanup(() => {
+      cancelled = true;
+    });
+
+    (async () => {
+      const mod = await import('mermaid');
+      if (cancelled) return;
+      const mermaid = mod.default;
+
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        securityLevel: 'strict',
+        suppressErrorRendering: true,
+        fontFamily: getComputedStyle(document.body).fontFamily,
+        themeVariables: {
+          primaryColor: '#d3efdf',
+          primaryTextColor: '#34383f',
+          primaryBorderColor: '#7fc7a9',
+          lineColor: '#5c636e',
+          secondaryColor: '#f7f2e9',
+          tertiaryColor: '#fffdf9',
+          fontSize: '15px',
+        },
+        flowchart: { curve: 'basis', htmlLabels: false },
+        mindmap: { padding: 10 },
+      });
+
+      for (const pre of blocks) {
+        if (cancelled) return;
+        const code = pre.querySelector('code');
+        if (!code) continue;
+        const src = code.textContent ?? '';
+        const wrap = document.createElement('div');
+        wrap.className = 'mermaid';
+        wrap.textContent = src;
+        pre.after(wrap);
+        pre.hidden = true;
+        try {
+          await mermaid.run({ nodes: [wrap] });
+          pre.remove();
+        } catch (err) {
+          wrap.remove();
+          pre.hidden = false;
+          console.error('[mermaid] render failed', err);
+        }
+      }
+    })();
+  });
+
+  /* Same outline behaviour as posts: sticky sidebar on desktop, collapsed
+     <details> on narrow screens. */
+  register('note:tocfold', () => {
+    const box = document.querySelector<HTMLDetailsElement>('[data-tocwrap]');
+    if (!box) return;
+
+    const narrow = window.matchMedia('(max-width: 1000px)');
+    let wasNarrow = narrow.matches;
+    let mobileOpen = false;
+
+    if (wasNarrow) box.open = false;
+
+    const onToggle = () => {
+      if (narrow.matches) mobileOpen = box.open;
+    };
+    const onBreakpoint = () => {
+      if (narrow.matches === wasNarrow) return;
+      if (wasNarrow) mobileOpen = box.open;
+      wasNarrow = narrow.matches;
+      box.open = wasNarrow ? mobileOpen : true;
+    };
+
+    box.addEventListener('toggle', onToggle);
+    narrow.addEventListener('change', onBreakpoint);
+    addCleanup(() => {
+      box.removeEventListener('toggle', onToggle);
+      narrow.removeEventListener('change', onBreakpoint);
+    });
+  });
+</script>
+
+<style>
+  .note__head { padding-block: var(--s-8) var(--s-6); }
+  .note__head-inner { max-width: calc(var(--w-prose) + 220px + var(--s-8)); }
+
+  .note__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+    margin-bottom: var(--s-4);
+    font-size: var(--fs-sm);
+    color: var(--ink-faint);
+  }
+  .note__crumbs a:hover { color: var(--mint-deep); }
+
+  .note__chapter {
+    margin-bottom: var(--s-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--mint-deep);
+  }
+
+  .note__title {
+    max-width: 24ch;
+    font-size: clamp(1.85rem, 4vw, 2.85rem);
+    line-height: 1.25;
+    letter-spacing: -.015em;
+  }
+
+  .note__summary {
+    max-width: 62ch;
+    margin-top: var(--s-3);
+    color: var(--ink-soft);
+    font-size: var(--fs-md);
+    line-height: 1.8;
+  }
+
+  .note__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-3);
+    margin-top: var(--s-5);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--ink-faint);
+  }
+
+  .note__chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--s-3);
+    border-radius: var(--r-pill);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .note__chip--core { background: var(--mint-soft); color: var(--mint-deep); }
+  .note__chip--common { background: var(--sky); color: var(--ink); }
+  .note__chip--aware { background: var(--paper-3); color: var(--ink-soft); }
+
+  .note__tags { display: inline-flex; flex-wrap: wrap; gap: var(--s-2); }
+  .note__tag {
+    padding: 1px var(--s-2);
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line);
+    font-size: var(--fs-xs);
+    color: var(--ink-soft);
+  }
+
+  .note__grid {
+    display: grid;
+    grid-template-columns: minmax(0, var(--w-prose)) 220px;
+    grid-template-areas: "main aside";
+    justify-content: center;
+    gap: var(--s-8);
+    align-items: start;
+    padding-bottom: var(--s-9);
+  }
+  .note__grid--plain { grid-template-columns: minmax(0, var(--w-prose)); grid-template-areas: "main"; }
+  .note__main { grid-area: main; min-width: 0; }
+  .note__aside {
+    grid-area: aside;
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-5));
+    max-height: calc(100dvh - var(--header-h) - var(--s-7));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .note__aside::-webkit-scrollbar { width: 6px; }
+  .note__aside::-webkit-scrollbar-thumb { background: var(--line); border-radius: var(--r-pill); }
+
+  .note__source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-top: var(--s-7);
+    padding-top: var(--s-4);
+    border-top: 1px dashed var(--line);
+    font-size: var(--fs-xs);
+    color: var(--ink-faint);
+  }
+  .note__source-label {
+    font-family: var(--font-mono);
+    letter-spacing: .08em;
+    color: var(--ink-soft);
+  }
+
+  .note__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
+    margin-top: var(--s-6);
+  }
+  .note__nav-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+    padding: var(--s-4) var(--s-5);
+    border-radius: var(--r-md);
+    background: var(--glass);
+    border: 1px solid var(--line);
+    transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  }
+  .note__nav-item:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .72); }
+  .note__nav-item--next { text-align: right; }
+  .note__nav-label { font-size: var(--fs-xs); font-family: var(--font-mono); color: var(--ink-faint); }
+  .note__nav-title { font-size: var(--fs-sm); color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
+
+  .note__back {
+    margin-top: var(--s-6);
+    font-size: var(--fs-sm);
+  }
+  .note__back a { color: var(--ink-soft); }
+  .note__back a:hover { color: var(--mint-deep); }
+
+  .tocwrap { display: block; }
+  .tocwrap > summary { list-style: none; }
+  .tocwrap > summary::-webkit-details-marker { display: none; }
+  .tocwrap__sum { display: none; }
+
+  @media (max-width: 1000px) {
+    .note__grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "aside" "main";
+      gap: var(--s-6);
+      padding-bottom: var(--s-8);
+    }
+    .note__aside { position: static; max-height: none; overflow: visible; }
+    .tocwrap { border-radius: var(--r-md); background: var(--glass); border: 1px solid var(--line); }
+    .tocwrap__sum {
+      display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+      padding: var(--s-3) var(--s-5); cursor: pointer;
+      font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 700;
+      letter-spacing: .08em; color: var(--ink-soft);
+    }
+    .tocwrap__chev {
+      width: 8px; height: 8px;
+      border-right: 2px solid var(--ink-faint);
+      border-bottom: 2px solid var(--ink-faint);
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .tocwrap[open] .tocwrap__chev { transform: rotate(-135deg) translateY(-2px); }
+    :global(.tocwrap .toc) { padding: 0 var(--s-3) var(--s-3); background: none; border: 0; border-radius: 0; }
+    :global(.tocwrap .toc__title) { display: none; }
+  }
+
+  @media (max-width: 620px) {
+    .note__head { padding-block: var(--s-6) var(--s-5); }
+    .note__nav { grid-template-columns: 1fr; }
+    .note__nav-item--next { text-align: left; }
+  }
+</style>
