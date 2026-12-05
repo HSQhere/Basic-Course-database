@@ -24,23 +24,123 @@
       <p class="kicker">SUBJECT 04 · P0</p>
       <h1>电路</h1>
       <p class="tagline">从等效化简到相量、暂态和 s 域，按题型而不是教材页码复习。</p>
-      <div class="doc-tags"><span class="tag planned">规划中</span></div>
+      <div class="doc-tags"><span class="tag ready">已上线</span></div>
     </div>
     
   <dl class="spec">
-    <div class="spec-row"><dt>状态</dt><dd>规划中</dd></div>
+    <div class="spec-row"><dt>状态</dt><dd>已上线</dd></div>
     <div class="spec-row"><dt>优先级</dt><dd>P0</dd></div>
-    <div class="spec-row"><dt>章节</dt><dd>0</dd></div>
-    <div class="spec-row"><dt>更新</dt><dd>—</dd></div>
+    <div class="spec-row"><dt>章节</dt><dd>10</dd></div>
+    <div class="spec-row"><dt>更新</dt><dd>2026-12-05</dd></div>
   </dl>
   </div>
-  <div class="scope"><b>范围 / SCOPE</b>尚在规划：网络定理、三要素法、相量功率三条主线。</div>
-  <div class="empty"><b>STATUS — PLANNED</b>本科目尚未上线。当前先完成复变函数与微分方程；电路、理论力学、大学物理（下）按计划补入。</div>
+  <div class="scope"><b>范围 / SCOPE</b>已上线 10 章：电路定律、等效变换、一般分析、电路定理、运放、动态时域、相量/正弦稳态、耦合/谐振/三相、复频域、二端口。非正弦周期与矩阵方程暂未展开。</div>
+  <div class="chapter-list">
+      <a class="chapter-row" href="./circuit-laws/">
+        <span class="c-idx">第 1 章</span>
+        <div>
+          <span class="c-title">电路模型和电路定律</span>
+          <div class="c-sum">参考方向、功率、电阻与电源元件、受控源，以及 KCL/KVL。</div>
+        </div>
+        <span class="c-tags"><span class="tag">参考方向</span><span class="tag">功率</span><span class="tag">受控源</span></span>
+        <span class="c-min">40 min</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="chapter-row" href="./equivalent-transform/">
+        <span class="c-idx">第 2 章</span>
+        <div>
+          <span class="c-title">电阻电路的等效变换</span>
+          <div class="c-sum">串并联、Y-Δ 变换、电源等效变换与输入电阻，用化简代替列方程。</div>
+        </div>
+        <span class="c-tags"><span class="tag">等效</span><span class="tag">串并联</span><span class="tag">Y-Δ</span></span>
+        <span class="c-min">40 min</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="chapter-row" href="./general-analysis/">
+        <span class="c-idx">第 3 章</span>
+        <div>
+          <span class="c-title">电阻电路的一般分析</span>
+          <div class="c-sum">支路电流法、回路电流法、结点电压法，以及独立方程数的确定。</div>
+        </div>
+        <span class="c-tags"><span class="tag">支路电流法</span><span class="tag">回路电流法</span><span class="tag">结点电压法</span></span>
+        <span class="c-min">45 min</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="chapter-row" href="./circuit-theorems/">
+        <span class="c-idx">第 4 章</span>
+        <div>
+          <span class="c-title">电路定理</span>
+          <div class="c-sum">叠加定理、戴维南/诺顿定理、最大功率传输与替代定理。</div>
+        </div>
+        <span class="c-tags"><span class="tag">叠加定理</span><span class="tag">戴维南</span><span class="tag">诺顿</span></span>
+        <span class="c-min">45 min</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="chapter-row" href="./op-amp/">
+        <span class="c-idx">第 5 章</span>
+        <div>
+          <span class="c-title">含有运算放大器的电阻电路</span>
+          <div class="c-sum">理想运放的虚短、虚断，以及比例、加减、积分、微分电路。</div>
+        </div>
+        <span class="c-tags"><span class="tag">理想运放</span><span class="tag">虚短</span><span class="tag">虚断</span></span>
+        <span class="c-min">35 min</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="chapter-row" href="./dynamic-time-domain/">
+        <span class="c-idx">第 6–7 章</span>
+        <div>
+          <span class="c-title">储能元件与一阶、二阶电路</span>
+          <div class="c-sum">电容电感、换路定则、三要素法，以及 RLC 二阶电路的三种响应。</div>
+        </div>
+        <span class="c-tags"><span class="tag">电容</span><span class="tag">电感</span><span class="tag">换路定则</span></span>
+        <span class="c-min">50 min</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="chapter-row" href="./phasor-sinusoidal/">
+        <span class="c-idx">第 8–9 章</span>
+        <div>
+          <span class="c-title">相量法与正弦稳态分析</span>
+          <div class="c-sum">正弦量三要素、相量表示、阻抗导纳，以及正弦稳态功率与功率因数。</div>
+        </div>
+        <span class="c-tags"><span class="tag">相量</span><span class="tag">阻抗</span><span class="tag">正弦稳态</span></span>
+        <span class="c-min">50 min</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="chapter-row" href="./coupled-resonance-three-phase/">
+        <span class="c-idx">第 10–12 章</span>
+        <div>
+          <span class="c-title">耦合电感、频率响应与三相电路</span>
+          <div class="c-sum">互感与同名端、谐振与品质因数、对称三相电路与三相功率。</div>
+        </div>
+        <span class="c-tags"><span class="tag">互感</span><span class="tag">谐振</span><span class="tag">三相电路</span></span>
+        <span class="c-min">50 min</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="chapter-row" href="./s-domain/">
+        <span class="c-idx">第 14 章</span>
+        <div>
+          <span class="c-title">线性动态电路的复频域分析</span>
+          <div class="c-sum">拉普拉斯变换、s 域电路模型、网络函数与极点，把微分方程变成代数方程。</div>
+        </div>
+        <span class="c-tags"><span class="tag">拉普拉斯变换</span><span class="tag">s 域</span><span class="tag">网络函数</span></span>
+        <span class="c-min">45 min</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="chapter-row" href="./two-port/">
+        <span class="c-idx">第 16 章</span>
+        <div>
+          <span class="c-title">二端口网络</span>
+          <div class="c-sum">Z、Y、H、T 四组参数、互易与对称条件，以及级联。</div>
+        </div>
+        <span class="c-tags"><span class="tag">二端口</span><span class="tag">Z参数</span><span class="tag">Y参数</span></span>
+        <span class="c-min">35 min</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a></div>
 </div>
 <footer class="footer"><div class="footer-inner">
   <span><b>基础学科档案</b> · VOL.01 / 2026.12</span>
   <span>内容为同型改编，仅供复习使用</span>
-  <span>微分方程 04 · 复变函数 05 · 大物下 08</span>
+  <span>微分方程 04 · 复变函数 05 · 大物下 08 · 电路 10 · 理论力学 10</span>
 </div></footer>
 <script src="../assets/mermaid/mermaid.min.js"></script>
 <script src="../scripts/site.js"></script>

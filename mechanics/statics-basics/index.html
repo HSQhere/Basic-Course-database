@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>静力学基础 · 理论力学 · 基础学科档案</title>
+<meta name="description" content="刚体、力与约束、受力图、二力杆，以及力矩的基本计算。">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../styles/site.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../" aria-label="基础学科档案 首页">
+    <span class="brand-mark" aria-hidden="true">BC</span>
+    <span class="brand-text"><b>基础学科档案</b><span>BASIC COURSE DOSSIER</span></span>
+  </a>
+  <nav class="nav" aria-label="科目导航"><a href="../../">首页</a><a href="../../ode/">微分方程</a><a href="../../complex/">复变函数</a><a href="../../physics/">大物下</a><a href="../../circuits/">电路</a><a href="../../mechanics/" aria-current="page">理论力学</a></nav>
+</div></header>
+
+<div class="wrap"><div class="chapter-shell">
+  <aside class="toc-rail">
+    <p class="toc-title">目录 / CONTENTS</p>
+    <ol class="toc-list"><li class="lv2"><a href="#sec-1">这一章在讲什么</a></li><li class="lv2"><a href="#sec-2">知识地图</a></li><li class="lv2"><a href="#sec-3">公式与定理</a></li><li class="lv2"><a href="#sec-4">做题流程</a></li><li class="lv2"><a href="#sec-5">例题</a></li><li class="lv3"><a href="#sec-6">例 1：二力杆判断</a></li><li class="lv3"><a href="#sec-7">例 2：力对点之矩</a></li><li class="lv2"><a href="#sec-8">易错点</a></li><li class="lv2"><a href="#sec-9">自测</a></li></ol>
+  </aside>
+  <article>
+    <header class="doc-head">
+      <p class="doc-overline">SUBJECT 05 · 第 1 章</p>
+      <h1>静力学基础</h1>
+      <p class="doc-summary">刚体、力与约束、受力图、二力杆，以及力矩的基本计算。</p>
+      <div class="doc-meta">
+        <div><span>重要性</span><b>核心</b></div>
+        <div><span>预计用时</span><b>40 分钟</b></div>
+        <div><span>更新</span><b>2026-12-05</b></div>
+        <div><span>来源</span><b title="理论力学 第9版 第1章">理论力学 第9版 第1章</b></div>
+      </div>
+      <div class="doc-tags"><span class="tag">刚体</span><span class="tag">约束</span><span class="tag">受力图</span><span class="tag">二力杆</span><span class="tag">力矩</span></div>
+    </header>
+    <div class="prose"><h2 id="sec-1">这一章在讲什么</h2>
+<p>静力学研究<strong>刚体</strong>在力系作用下的平衡。第一步永远是画受力图：把研究对象从周围物体中隔离出来，画出全部主动力和约束力。图画错，后面方程全错。本章重点是约束类型与二力杆判断。</p>
+<div class="callout callout-syllabus">
+<p class="callout-label">本章要掌握</p>
+<ul>
+<li>刚体、力、力系的基本概念</li>
+<li>常见约束（柔索、光滑面、铰链、固定端）的约束力</li>
+<li>受力图的画法</li>
+<li>二力杆的判断</li>
+<li>力对点之矩与力偶</li>
+</ul>
+</div>
+<h2 id="sec-2">知识地图</h2>
+<figure class="diagram"><div class="mermaid">mindmap
+  root((静力学基础))
+    基本概念
+      刚体
+      力
+      力系
+    约束
+      柔索
+      光滑面
+      铰链
+      固定端
+    受力图
+      隔离体
+      主动力
+      约束力
+    二力杆
+      两端铰接
+      不计自重
+      沿连线
+</div><figcaption class="figcap">FIG 01 — 示意图</figcaption></figure>
+<h2 id="sec-3">公式与定理</h2>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>公式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>力对点之矩</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>O</mi></msub><mo stretchy="false">(</mo><mover accent="true"><mi>F</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mover accent="true"><mi>r</mi><mo>⃗</mo></mover><mo>×</mo><mover accent="true"><mi>F</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">M_O(\vec F)=\vec r\times\vec F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2163em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">O</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9663em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1522em;"><span class="overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"></path></svg></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7973em;vertical-align:-0.0833em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.714em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1799em;"><span class="overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"></path></svg></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9663em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9663em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1522em;"><span class="overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"></path></svg></span></span></span></span></span></span></span></span></span></span></td>
+<td>大小 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">Fd</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal">d</span></span></span></span></td>
+</tr>
+<tr>
+<td>力偶</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>F</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">M=Fd</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal">d</span></span></span></span></td>
+<td>两力等值反向平行</td>
+</tr>
+<tr>
+<td>二力杆</td>
+<td>约束力沿两铰连线</td>
+<td>两端铰接、不计自重</td>
+</tr>
+<tr>
+<td>固定端</td>
+<td>两个约束力 + 一个力偶</td>
+<td>平面问题</td>
+</tr>
+<tr>
+<td>光滑面</td>
+<td>约束力沿法线</td>
+<td>指向被约束体</td>
+</tr>
+<tr>
+<td>柔索</td>
+<td>约束力沿绳索</td>
+<td>只能受拉</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-theorem">
+<p class="callout-label">二力杆
+只在两端受力、且不计自重的构件，平衡时两端约束力必沿两铰连线，等值反向。判断二力杆是静力学最省力的一步，能把复杂结构简化。</p>
+</div>
+<h2 id="sec-4">做题流程</h2>
+<figure class="diagram"><div class="mermaid">flowchart TD
+  A["静力学题"] --> B["选研究对象"]
+  B --> C["画隔离体受力图"]
+  C --> D["判断二力杆，简化约束力"]
+  D --> E["列平衡方程"]
+  E --> F["解出未知力，检查方向"]
+</div><figcaption class="figcap">FIG 02 — 示意图</figcaption></figure>
+<h2 id="sec-5">例题</h2>
+<h3 id="sec-6">例 1：二力杆判断</h3>
+<p>三角支架中，水平杆 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> 与斜杆 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">BC</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> 在 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> 铰接，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> 为铰支座，杆自重不计。判断哪些杆是二力杆。</p>
+<details>
+<summary>答案与步骤</summary>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">BC</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> 都只在两端铰接、不计自重，且中间不受其他力，所以都是<strong>二力杆</strong>。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> 的约束力沿 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> 方向，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">BC</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> 的约束力沿 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">BC</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> 方向。</p>
+<p>在 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> 点取销钉为研究对象，受两杆的约束力和外载荷，三力平衡即可求解。</p>
+</details>
+<h3 id="sec-7">例 2：力对点之矩</h3>
+<p>力 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>10</mn><mtext> N</mtext></mrow><annotation encoding="application/x-tex">F=10\ \text{N}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">10</span><span class="mspace"> </span><span class="mord text"><span class="mord">N</span></span></span></span></span> 作用点距 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi></mrow><annotation encoding="application/x-tex">O</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span></span></span></span> 点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0.3</mn><mtext> m</mtext></mrow><annotation encoding="application/x-tex">d=0.3\ \text{m}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace"> </span><span class="mord text"><span class="mord">m</span></span></span></span></span>，力与力臂垂直。求对 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi></mrow><annotation encoding="application/x-tex">O</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span></span></span></span> 点之矩。</p>
+<details>
+<summary>答案与步骤</summary>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>O</mi></msub><mo>=</mo><mi>F</mi><mi>d</mi><mo>=</mo><mn>10</mn><mo>×</mo><mn>0.3</mn><mo>=</mo><mn>3</mn><mtext> N</mtext><mo>⋅</mo><mtext>m</mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">M_O=Fd=10\times0.3=3\ \text{N}\cdot\text{m}.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">O</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">3</span><span class="mspace"> </span><span class="mord text"><span class="mord">N</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord text"><span class="mord">m</span></span><span class="mord">.</span></span></span></span></p>
+<p>方向由右手定则判断：力使物体绕 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi></mrow><annotation encoding="application/x-tex">O</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span></span></span></span> 逆时针转时为正。</p>
+</details>
+<h2 id="sec-8">易错点</h2>
+<div class="callout callout-pitfall">
+<p class="callout-label">约束力方向画反
+光滑面约束力沿法线指向被约束体；柔索只能拉不能压。方向画反，方程符号会全错。</p>
+</div>
+<div class="callout callout-pitfall">
+<p class="callout-label">二力杆有前提
+两端铰接、不计自重、中间不受力，三者缺一不可。有自重或中间受力的杆不是二力杆。</p>
+</div>
+<div class="callout callout-pitfall">
+<p class="callout-label">固定端不是铰链
+固定端除了两个约束力，还有约束力偶；铰链没有力偶。漏掉力偶是常见错误。</p>
+</div>
+<h2 id="sec-9">自测</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> 能说出四种常见约束的约束力方向</li>
+<li class="task-list-item"><input type="checkbox" disabled> 能独立画出隔离体受力图</li>
+<li class="task-list-item"><input type="checkbox" disabled> 能快速判断二力杆</li>
+<li class="task-list-item"><input type="checkbox" disabled> 能计算力对点之矩</li>
+<li class="task-list-item"><input type="checkbox" disabled> 能区分铰链与固定端</li>
+</ul></div>
+    
+  <nav class="pager" aria-label="章节翻页">
+    <span class="spacer"></span>
+    <a class="next" href="../planar-force-system/"><span class="dir">NEXT →</span><span class="ttl">平面力系</span></a>
+  </nav>
+  </article>
+</div></div>
+<footer class="footer"><div class="footer-inner">
+  <span><b>基础学科档案</b> · VOL.01 / 2026.12</span>
+  <span>内容为同型改编，仅供复习使用</span>
+  <span>微分方程 04 · 复变函数 05 · 大物下 08 · 电路 10 · 理论力学 10</span>
+</div></footer>
+<script src="../../assets/mermaid/mermaid.min.js"></script>
+<script src="../../scripts/site.js"></script>
+</body>
+</html>
