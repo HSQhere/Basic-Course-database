@@ -1,9 +1,10 @@
-# build output
-dist/
-.astro/
+# local authoring source (generator + markdown) — not part of the published site
+authoring/
 
-# dependencies
+# dependencies / build leftovers from the old Astro setup
 node_modules/
+.astro/
+dist/
 
 # logs
 npm-debug.log*
@@ -14,7 +15,7 @@ pnpm-debug.log*
 .env
 .env.production
 
-# editor
+# editor / os
 .vscode/
 .idea/
 .DS_Store
