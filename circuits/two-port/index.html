@@ -112,8 +112,8 @@
 </tbody>
 </table>
 <div class="callout callout-theorem">
-<p class="callout-label">互易与对称
-由线性电阻、电容、电感（不含受控源）组成的二端口一定互易。若网络从两个端口看进去结构完全对称，则还满足对称条件。含受控源的网络一般不互易。</p>
+<p class="callout-label">互易与对称</p>
+<p>由线性电阻、电容、电感（不含受控源）组成的二端口一定互易。若网络从两个端口看进去结构完全对称，则还满足对称条件。含受控源的网络一般不互易。</p>
 </div>
 <h2 id="sec-4">做题流程</h2>
 <figure class="diagram"><div class="mermaid">flowchart TD
@@ -148,15 +148,16 @@
 </details>
 <h2 id="sec-8">易错点</h2>
 <div class="callout callout-pitfall">
-<p class="callout-label">二端口 ≠ 四端网络
-二端口要求每个端口满足「一端流入等于另一端流出」。若端口之间有外部连接破坏了这个条件，就只是四端网络。</p>
+<p class="callout-label">二端口 ≠ 四端网络</p>
+<p>二端口要求每个端口满足「一端流入等于另一端流出」。若端口之间有外部连接破坏了这个条件，就只是四端网络。</p>
 </div>
 <div class="callout callout-pitfall">
-<p class="callout-label">求参数时的开路/短路
-Z 参数令端口开路（</p>
+<p class="callout-label">求参数时的开路/短路</p>
+<p>Z 参数令端口开路（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>），Y 参数令端口短路（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>）。开短路搞反会得到另一组参数。</p>
 </div>
 <div class="callout callout-pitfall">
 <p class="callout-label">级联顺序</p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msub><mi>T</mi><mn>1</mn></msub><msub><mi>T</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">T=T_1T_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 的顺序不能颠倒。矩阵乘法不交换，顺序错了结果就错。</p>
 </div>
 <h2 id="sec-9">自测</h2>
 <ul class="contains-task-list">
