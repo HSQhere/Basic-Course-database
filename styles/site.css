@@ -465,15 +465,21 @@ a:hover { color: var(--accent); }
   color: var(--muted);
 }
 
-.prose table {
-  width: 100%;
-  border-collapse: collapse;
+.prose .table-wrap {
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
   margin: 1.5em 0;
+  border: 1px solid var(--ink);
+  background: var(--sheet);
+}
+.prose table {
+  width: max-content;
+  border-collapse: collapse;
+  margin: 0;
   font-size: 14px;
   background: var(--sheet);
-  border: 1px solid var(--ink);
-  display: block;
-  overflow-x: auto;
+  border: 0;
 }
 .prose thead th {
   background: var(--ink);
