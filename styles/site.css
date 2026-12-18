@@ -393,6 +393,7 @@ a:hover { color: var(--accent); }
   padding: 44px 0 64px;
   align-items: start;
 }
+.chapter-shell > * { min-width: 0; }
 .toc-rail { position: sticky; top: calc(var(--topbar-h) + 26px); }
 .toc-title {
   font-family: var(--font-mono);
@@ -461,7 +462,7 @@ a:hover { color: var(--accent); }
 .doc-meta b { color: var(--ink); font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .doc-tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
 
-.prose { max-width: var(--w-prose); counter-reset: sec; font-size: 16px; }
+.prose { max-width: var(--w-prose); min-width: 0; counter-reset: sec; font-size: 16px; }
 .prose > :first-child { margin-top: 0; }
 .prose p { margin: 0 0 1.05em; color: var(--ink-2); }
 .prose strong { color: var(--ink); font-weight: 700; }
@@ -617,6 +618,7 @@ a:hover { color: var(--accent); }
   margin: 1.4em 0;
   border: 1px solid var(--rule);
   background: var(--sheet);
+  min-width: 0;
 }
 .prose details[open] { border-color: var(--rule-strong); }
 .prose summary {
@@ -642,7 +644,9 @@ a:hover { color: var(--accent); }
   text-align: center;
 }
 .prose details[open] summary::before { content: "–"; }
-.prose details > :not(summary) { padding-left: 16px; padding-right: 16px; }
+.prose details > :not(summary) { padding-left: 20px; padding-right: 20px; }
+.prose details > ul, .prose details > ol { padding-left: 2.2em; padding-right: 20px; }
+.prose details li { overflow-wrap: anywhere; }
 .prose details > :last-child { padding-bottom: 12px; }
 
 /* ---------- task list ---------- */
@@ -753,7 +757,7 @@ a:hover { color: var(--accent); }
 @media (max-width: 980px) {
   .masthead-inner { grid-template-columns: 1fr; gap: 30px; padding-top: 46px; }
   .subject-head { grid-template-columns: 1fr; gap: 26px; }
-  .chapter-shell { grid-template-columns: 1fr; gap: 28px; }
+  .chapter-shell { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .toc-rail { position: static; order: -1; border: 1px solid var(--rule); background: var(--sheet); padding: 14px 16px; }
   .toc-title { border-bottom-color: var(--rule); }
   .doc-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
