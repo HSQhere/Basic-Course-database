@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>平面力系 · 理论力学 · 基础学科档案</title>
-<meta name="description" content="平面汇交力系、力偶、任意力系简化与平衡方程，以及物系和桁架。">
+<meta name="description" content="平面汇交力系、力偶、任意力系简化与平衡方程，以及物系、桁架零力杆与截面法。">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../../styles/site.css">
@@ -21,20 +21,20 @@
 <div class="wrap"><div class="chapter-shell">
   <aside class="toc-rail">
     <p class="toc-title">目录 / CONTENTS</p>
-    <ol class="toc-list"><li class="lv2"><a href="#sec-1">这一章在讲什么</a></li><li class="lv2"><a href="#sec-2">知识地图</a></li><li class="lv2"><a href="#sec-3">公式与定理</a></li><li class="lv2"><a href="#sec-4">做题流程</a></li><li class="lv2"><a href="#sec-5">例题</a></li><li class="lv3"><a href="#sec-6">例 1：简支梁反力</a></li><li class="lv3"><a href="#sec-7">例 2：力偶平衡</a></li><li class="lv2"><a href="#sec-8">易错点</a></li><li class="lv2"><a href="#sec-9">自测</a></li></ol>
+    <ol class="toc-list"><li class="lv2"><a href="#sec-1">这一章在讲什么</a></li><li class="lv2"><a href="#sec-2">知识地图</a></li><li class="lv2"><a href="#sec-3">公式与定理</a></li><li class="lv2"><a href="#sec-4">桁架：零力杆与截面法</a></li><li class="lv3"><a href="#sec-5">零力杆（零杆）的 L 型与 T 型判定</a></li><li class="lv3"><a href="#sec-6">截面法</a></li><li class="lv2"><a href="#sec-7">做题流程</a></li><li class="lv2"><a href="#sec-8">例题</a></li><li class="lv3"><a href="#sec-9">例 1：简支梁反力</a></li><li class="lv3"><a href="#sec-10">例 2：力偶平衡</a></li><li class="lv3"><a href="#sec-11">例 3：L 型与 T 型零杆判断</a></li><li class="lv2"><a href="#sec-12">易错点</a></li><li class="lv2"><a href="#sec-13">自测</a></li></ol>
   </aside>
   <article>
     <header class="doc-head">
       <p class="doc-overline">SUBJECT 05 · 第 2 章</p>
       <h1>平面力系</h1>
-      <p class="doc-summary">平面汇交力系、力偶、任意力系简化与平衡方程，以及物系和桁架。</p>
+      <p class="doc-summary">平面汇交力系、力偶、任意力系简化与平衡方程，以及物系、桁架零力杆与截面法。</p>
       <div class="doc-meta">
         <div><span>重要性</span><b>核心</b></div>
-        <div><span>预计用时</span><b>50 分钟</b></div>
-        <div><span>更新</span><b>2026-12-05</b></div>
+        <div><span>预计用时</span><b>55 分钟</b></div>
+        <div><span>更新</span><b>2026-12-21</b></div>
         <div><span>来源</span><b title="理论力学 第9版 第2章">理论力学 第9版 第2章</b></div>
       </div>
-      <div class="doc-tags"><span class="tag">平面力系</span><span class="tag">力偶</span><span class="tag">平衡方程</span><span class="tag">物系</span><span class="tag">桁架</span></div>
+      <div class="doc-tags"><span class="tag">平面力系</span><span class="tag">力偶</span><span class="tag">平衡方程</span><span class="tag">物系</span><span class="tag">桁架</span><span class="tag">零杆</span><span class="tag">截面法</span></div>
     </header>
     <div class="prose"><h2 id="sec-1">这一章在讲什么</h2>
 <p>平面力系是静力学的核心：汇交力系用力的多边形，任意力系向一点简化得到一个主矢和一个主矩，平衡时主矢、主矩都为零。平衡方程有三种形式（一矩式、二矩式、三矩式）。物系问题要拆开分别画受力图，桁架用结点法或截面法。</p>
@@ -46,6 +46,8 @@
 <li>平面任意力系的简化（主矢、主矩）</li>
 <li>平衡方程的一矩式、二矩式、三矩式</li>
 <li>物系平衡与桁架内力</li>
+<li>零力杆的 L 型、T 型判定</li>
+<li>桁架结点法与截面法的选择与配合</li>
 </ul>
 </div>
 <h2 id="sec-2">知识地图</h2>
@@ -68,6 +70,9 @@
     应用
       物系
       桁架
+        零力杆 L型/T型
+        结点法
+        截面法
 </div><figcaption class="figcap">FIG 01 — 示意图</figcaption></figure>
 <h2 id="sec-3">公式与定理</h2>
 <div class="table-wrap"><table>
@@ -146,13 +151,91 @@ c-16-25.333-24-45-24-59z"></path></svg></span></span></span></span></span></span
 <td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>M</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum M=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></td>
 <td>力偶只能用力偶平衡</td>
 </tr>
+<tr>
+<td>零杆（L 型）</td>
+<td>两杆结点无外载荷、两杆不共线 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo></mrow><annotation encoding="application/x-tex">\Rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">⇒</span></span></span></span> 两杆均为零杆</td>
+<td>结点只连两根杆</td>
+</tr>
+<tr>
+<td>零杆（T 型）</td>
+<td>三杆结点无外载荷、其中两杆共线 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>⇒</mo></mrow><annotation encoding="application/x-tex">\Rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">⇒</span></span></span></span> 第三杆为零杆</td>
+<td>共线两杆内力大小相等</td>
+</tr>
+<tr>
+<td>截面法</td>
+<td>截断目标杆，取一部分列 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum F_x=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum F_y=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>M</mi><mi>O</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum M_O=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">O</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></td>
+<td>一次截断未知杆一般不超过 3 根</td>
+</tr>
 </tbody>
 </table></div>
 <div class="callout callout-theorem">
 <p class="callout-label">力偶的性质</p>
 <p>力偶不能用一个力等效替代；力偶对任一点的矩都相同，等于力偶矩 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>F</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">M=Fd</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal">d</span></span></span></span>。平面力偶系平衡的条件是所有力偶矩的代数和为零。</p>
 </div>
-<h2 id="sec-4">做题流程</h2>
+<h2 id="sec-4">桁架：零力杆与截面法</h2>
+<p>桁架由两端铰接的直杆组成，荷载作用于结点，各杆只受沿杆轴的拉力或压力。计算顺序一般是：<strong>整体求支座反力 → 判定零杆 → 需要全部杆件内力用结点法，只求指定几根杆用截面法</strong>。</p>
+<h3 id="sec-5">零力杆（零杆）的 L 型与 T 型判定</h3>
+<p>零杆是在给定荷载下轴力为零的杆。判零杆时只看<strong>无外载荷的结点</strong>（若结点有外力，要先考虑外力投影）：</p>
+<ul>
+<li><strong>L 型结点（两杆结点）</strong>：结点只连接两根<strong>不共线</strong>的杆，且结点上无外载荷或支座反力，则这两根杆都是零杆。
+<ul>
+<li>理由：结点只受两个力而平衡，两力必须共线；但两杆不共线，只能都为零。</li>
+</ul>
+</li>
+<li><strong>T 型结点（三杆结点）</strong>：结点连接三根杆，其中两根<strong>共线</strong>、第三根不共线，且结点上无外载荷，则第三根（不共线的那根）是零杆；共线的两根杆内力大小相等（沿共线方向平衡）。
+<ul>
+<li>理由：沿垂直共线杆方向投影，只有第三根杆有分量，故其轴力为零。</li>
+</ul>
+</li>
+<li><strong>常见组合</strong>：L 型判出两根零杆后，可能使相邻结点变成新的 L/T 型，可以继续连锁判断；但每次都要确认结点确实无外载荷。</li>
+<li><strong>注意</strong>：零杆只是该荷载工况下内力为零，不等于可以随意拆除；去掉零杆后要检查结构是否仍几何不变，以及在其他荷载下是否仍为零杆。</li>
+</ul>
+<div class="callout callout-tip">
+<p class="callout-label">零杆判定口诀</p>
+<p><strong>L 型两杆无外力，两杆全为零；T 型三杆两共线，不共线的第三杆为零。</strong></p>
+</div>
+<h3 id="sec-6">截面法</h3>
+<p>截面法适合求桁架中<strong>指定的少数几根杆</strong>的内力，尤其是目标杆位于桁架内部、用结点法需要从端部一路算很多杆时。</p>
+<ol>
+<li><strong>先处理整体</strong>：求支座反力（若需要）；先用零杆判定和简单结点法化简掉已知杆。</li>
+<li><strong>作截面</strong>：用一条直线或曲线把桁架假想切成两部分，截面必须<strong>完全切断待求杆</strong>；一般让被截断的未知杆不超过 3 根（平面任意力系只有 3 个独立平衡方程）。</li>
+<li><strong>取隔离体</strong>：任取其中一部分为研究对象，把被截断各杆的轴力画成<strong>背离截面</strong>（先假设受拉）的力。</li>
+<li><strong>列平衡方程</strong>：
+<ul>
+<li>若另外两根未知杆交于一点，就把矩心选在该交点，对该点取矩，一个方程直接求出目标杆；</li>
+<li>若另外两根未知杆平行，就取垂直于它们方向的投影方程，直接求第三杆；</li>
+<li>解出为正表示受拉，为负表示受压，最后注明拉/压。</li>
+</ul>
+</li>
+<li><strong>检查</strong>：截面是否切到了目标杆；隔离体上是否漏画被截断杆的轴力；矩心、力臂和正负号是否正确。</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>适合求什么</th>
+<th>使用限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>结点法</td>
+<td>逐结点求全部杆件内力；结点只有 ≤2 个未知力时最顺</td>
+<td>结点未知力超过 2 个时要先找其他结点；求指定杆可能要算很多中间杆</td>
+</tr>
+<tr>
+<td>截面法</td>
+<td>只求指定 1–3 根杆，或目标杆在桁架内部</td>
+<td>一次截断的未知杆一般 ≤3 根；不便于一次求全部杆件</td>
+</tr>
+<tr>
+<td>联合使用</td>
+<td>先用结点法/零杆简化，再用截面法求指定杆</td>
+<td>截面法中隔离体上的已知杆力要按实际方向代入</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sec-7">做题流程</h2>
 <figure class="diagram"><div class="mermaid">flowchart TD
   A["平面力系题"] --> B["画整体受力图"]
   B --> C["列三个平衡方程求外部反力"]
@@ -161,8 +244,8 @@ c-16-25.333-24-45-24-59z"></path></svg></span></span></span></span></span></span
   D -- 否 --> F["结束，检查方向"]
   E --> G["对分离体再列平衡方程"]
 </div><figcaption class="figcap">FIG 02 — 示意图</figcaption></figure>
-<h2 id="sec-5">例题</h2>
-<h3 id="sec-6">例 1：简支梁反力</h3>
+<h2 id="sec-8">例题</h2>
+<h3 id="sec-9">例 1：简支梁反力</h3>
 <p>简支梁 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> 长 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>=</mo><mn>4</mn><mtext> m</mtext></mrow><annotation encoding="application/x-tex">l=4\ \text{m}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace"> </span><span class="mord text"><span class="mord">m</span></span></span></span></span>，中点受集中力 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mn>8</mn><mtext> kN</mtext></mrow><annotation encoding="application/x-tex">F=8\ \text{kN}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">8</span><span class="mspace"> </span><span class="mord text"><span class="mord">kN</span></span></span></span></span> 向下，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> 为铰支座、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> 为滚动支座。求 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> 反力。</p>
 <details>
 <summary>答案与步骤</summary>
@@ -173,7 +256,7 @@ c-16-25.333-24-45-24-59z"></path></svg></span></span></span></span></span></span
 <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn><mo>:</mo><mspace width="1em"></mspace><msub><mi>F</mi><mrow><mi>A</mi><mi>y</mi></mrow></msub><mo>+</mo><msub><mi>F</mi><mrow><mi>B</mi><mi>y</mi></mrow></msub><mo>−</mo><mi>F</mi><mo>=</mo><mn>0</mn><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><msub><mi>F</mi><mrow><mi>A</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>4</mn><mtext> kN</mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\sum F_y=0:\quad F_{Ay}+F_{By}-F=0\;\Rightarrow\;F_{Ay}=4\ \text{kN}.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">4</span><span class="mspace"> </span><span class="mord text"><span class="mord">kN</span></span><span class="mord">.</span></span></span></span></p>
 <p>水平方向 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>A</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F_{Ax}=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">A</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>。</p>
 </details>
-<h3 id="sec-7">例 2：力偶平衡</h3>
+<h3 id="sec-10">例 2：力偶平衡</h3>
 <p>平面内作用两个力偶，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>=</mo><mn>20</mn><mtext> N</mtext><mo>⋅</mo><mtext>m</mtext></mrow><annotation encoding="application/x-tex">M_1=20\ \text{N}\cdot\text{m}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">20</span><span class="mspace"> </span><span class="mord text"><span class="mord">N</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord text"><span class="mord">m</span></span></span></span></span> 逆时针，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">M_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 顺时针。求平衡时 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">M_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。</p>
 <details>
 <summary>答案与步骤</summary>
@@ -181,7 +264,16 @@ c-16-25.333-24-45-24-59z"></path></svg></span></span></span></span></span></span
 <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>M</mi><mo>=</mo><mn>0</mn><mo>:</mo><mspace width="1em"></mspace><msub><mi>M</mi><mn>1</mn></msub><mo>−</mo><msub><mi>M</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><msub><mi>M</mi><mn>2</mn></msub><mo>=</mo><mn>20</mn><mtext> N</mtext><mo>⋅</mo><mtext>m</mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\sum M=0:\quad M_1-M_2=0\;\Rightarrow\;M_2=20\ \text{N}\cdot\text{m}.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">20</span><span class="mspace"> </span><span class="mord text"><span class="mord">N</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord text"><span class="mord">m</span></span><span class="mord">.</span></span></span></span></p>
 <p>方向顺时针，与 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">M_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 相反。</p>
 </details>
-<h2 id="sec-8">易错点</h2>
+<h3 id="sec-11">例 3：L 型与 T 型零杆判断</h3>
+<p>某桁架结点 A 只连接两根不共线的杆 AB、AC，A 处无外载荷；结点 B 连接三根杆 BC、BD、BE，其中 BC 与 BD 共线，BE 不共线，B 处无外载荷。指出其中的零杆。</p>
+<details>
+<summary>答案与步骤</summary>
+<ul>
+<li>结点 A 是 <strong>L 型结点</strong>（两杆、不共线、无外力），所以 AB、AC 都是零杆。</li>
+<li>结点 B 是 <strong>T 型结点</strong>（三杆、BC 与 BD 共线、无外力），沿垂直 BC/BD 的方向投影可知 BE 的轴力为零，所以 BE 是零杆；BC 与 BD 共线方向平衡，大小相等、方向相反。</li>
+</ul>
+</details>
+<h2 id="sec-12">易错点</h2>
 <div class="callout callout-pitfall">
 <p class="callout-label">二矩式、三矩式的附加条件</p>
 <p>二矩式要求 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span> 连线不垂直于投影轴；三矩式要求三点不共线。条件不满足时方程不独立。</p>
@@ -194,13 +286,23 @@ c-16-25.333-24-45-24-59z"></path></svg></span></span></span></span></span></span
 <p class="callout-label">物系不能只画整体</p>
 <p>求内部约束力时必须拆开，分别画受力图。只画整体只能求外部反力。</p>
 </div>
-<h2 id="sec-9">自测</h2>
+<div class="callout callout-pitfall">
+<p class="callout-label">零杆判定别忽略外载荷</p>
+<p>L 型、T 型零杆结论都要求结点上<strong>无外载荷</strong>。结点有外力时，要先把外力投影，不能直接套口诀；零杆只是该工况下内力为零，不等于可以随意拆掉。</p>
+</div>
+<div class="callout callout-pitfall">
+<p class="callout-label">截面法别截太多未知杆</p>
+<p>平面桁架一次最多用 3 个独立平衡方程，所以截面一般只截断 3 根未知杆；还要把目标杆完全切断，并先假设受拉（背离截面），负号表示受压。</p>
+</div>
+<h2 id="sec-13">自测</h2>
 <ul class="contains-task-list">
 <li class="task-list-item"><input type="checkbox" disabled> 能用力的多边形或投影法求汇交力系合力</li>
 <li class="task-list-item"><input type="checkbox" disabled> 能说明力偶不能用力替代</li>
 <li class="task-list-item"><input type="checkbox" disabled> 能求平面任意力系的主矢与主矩</li>
 <li class="task-list-item"><input type="checkbox" disabled> 能正确选用一矩式、二矩式、三矩式</li>
 <li class="task-list-item"><input type="checkbox" disabled> 能拆物系求内部约束力</li>
+<li class="task-list-item"><input type="checkbox" disabled> 能用 L 型、T 型结点判定零杆</li>
+<li class="task-list-item"><input type="checkbox" disabled> 能用截面法求桁架指定杆的内力，并区分结点法、截面法的适用场景</li>
 </ul></div>
     
   <nav class="pager" aria-label="章节翻页">
